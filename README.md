@@ -15,6 +15,6 @@ node build.mjs
 ## Las dos versiones
 
 - Opción A, la presentación: https://lucasmarjua-ui.github.io/pcg-investor-page/ (archivos de la raíz)
-- Opción B, el viaje por el mapa: https://lucasmarjua-ui.github.io/pcg-investor-page/journey/ (carpeta `journey/`)
+- Opción B, la página interactiva con el mapa: https://lucasmarjua-ui.github.io/pcg-investor-page/journey/ (carpeta `journey/`)
 
 Cada una tiene sus propios archivos: un cambio en una no afecta a la otra.

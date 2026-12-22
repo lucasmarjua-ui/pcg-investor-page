@@ -43,7 +43,7 @@ const setX=v=>{wipe.style.setProperty('--x',v+'%');range.value=v;caps[0].style.o
 let touched=false;
 range.addEventListener('input',()=>{touched=true;setX(+range.value)});
 wipe.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;touched=true;const r=wipe.getBoundingClientRect();setX(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)))});
-if(!calm){setX(100);const t0=performance.now()+500;requestAnimationFrame(function f(t){if(touched)return;const k=Math.max(0,Math.min(1,(t-t0)/1500));setX(100-50*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)})}
+if(!calm){setX(100);const t0=performance.now()+500;requestAnimationFrame(function f(t){if(touched)return;const k=Math.max(0,Math.min(1,(t-t0)/1500));setX(100-42*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)})}
 
 /* ---------- Six steps: tap support ---------- */
 all('#steps li').forEach(li=>li.addEventListener('click',()=>{all('#steps li').forEach(x=>x.classList.toggle('on',x===li))}));

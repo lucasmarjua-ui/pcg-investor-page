@@ -15,7 +15,7 @@ const PLACES=[
   ['Blackpool','medium',-3.045,53.817,'e',1],['Lake District','medium',-3.09,54.46,'w',0],['Milton Keynes','medium',-.76,52.04,'e',0],['Sunderland','medium',-1.383,54.905,'e',0],
   ['Swansea','medium',-3.943,51.62,'w',0],['Birmingham','medium',-1.9,52.48,'w',0],
   ['Together Housing, Blackburn','track',-2.483,53.748,'n',1,'349 affordable homes across three estates in Blackburn and Calderdale'],
-  ['Together Housing, Calderdale','track',-1.863,53.722,'w',1,'349 affordable homes across three estates in Blackburn and Calderdale'],
+  ['Together Housing, Calderdale','track',-1.863,53.722,'s',1,'349 affordable homes across three estates in Blackburn and Calderdale'],
   ['Cowlairs, Glasgow','track',-4.243,55.886,'e',0,'1,000 homes of masterplan capacity, in a JV brokered by PCG'],
   ['Vescock Street, Liverpool','track',-2.978,53.424,'n',1,'120 homes on public land, selected by Liverpool City Council']];
 const WAYS=[
@@ -23,6 +23,21 @@ const WAYS=[
   ['Development joint venture','Equity alongside PCG and a landowner or developer partner, scheme by scheme or as a programme.'],
   ['Mixed-tenure regeneration','Staged joint venture or project investment across rental, affordable and sale homes.'],
   ['Enabling capital','Secured planning or predevelopment finance, where the mandate allows.']];
+/* The journey: three places that show how PCG works, then the regions still open. Edit the words here. */
+const STOPS=[
+  {id:'start',rail:'Start',at:[],title:'Travel through our places',text:'First, three places that show what we do. Then the regions where we go next. Keep the places you like as you pass, and we will take you to them at the end.'},
+  {id:'blackburn',rail:'Blackburn and Calderdale',at:['Together Housing, Blackburn','Together Housing, Calderdale'],title:'Blackburn and Calderdale',does:'Here we run the whole development.',fig:'349',unit:'affordable homes across three estates',
+   text:'We are Together Housing’s sole development partner, from resident decant and multi-site planning to grant-supported viability. Completion is due in October 2027.',pic:'site',cred:'Housing delivery in progress, PCG scheme in Blackburn'},
+  {id:'glasgow',rail:'Glasgow',at:['Cowlairs, Glasgow'],title:'Cowlairs, Glasgow',does:'Here we brought the investors together.',fig:'1,000',unit:'homes of masterplan capacity',
+   text:'PCG brokered the joint venture between Aviva Capital Partners and the Scottish National Investment Bank.',logos:['acp','snib']},
+  {id:'liverpool',rail:'Liverpool',at:['Vescock Street, Liverpool'],title:'Vescock Street, Liverpool',does:'Here a council selected us for public land.',fig:'120',unit:'homes on public land',
+   text:'Liverpool City Council made the selection.'},
+  {id:'manchester',rail:'Greater Manchester',title:'Greater Manchester',does:'Seven places, five of them with planning due in 12 months.',
+   at:['Moston, Manchester','Platt Bridge, Wigan','Station Gardens, Rochdale','Bury TfGM site','Victoria North Phase 2, Manchester','Ashton','Tameside'],keep:1},
+  {id:'north-west',rail:'Coast and lakes',title:'The coast and the lakes',does:'Three more places in the North West.',at:['Liverpool','Blackpool','Lake District'],keep:1},
+  {id:'north-east',rail:'Yorkshire and the North East',title:'Yorkshire and the North East',does:'Four places, two of them with planning due in 12 months.',at:['Billingham, Stockton on Tees','Hurst Lane, South Yorkshire','Bradford','Sunderland'],keep:1},
+  {id:'south',rail:'Midlands, South and Wales',title:'Midlands, South and Wales',does:'Four places, from Birmingham to the south coast.',at:['Birmingham','Milton Keynes','Swansea','Thornhill, Southampton'],keep:1},
+  {id:'destination',rail:'Your destination',at:[],title:'Your destination',pic:'street',cred:'CGI of a finished street, indicative only',end:1}];
 /* months counted from December 2026 = 0; the calendar shows 30 months */
 const CAL=[
   {b:'31 March 2027',k:1,t:'Deadline for LGPS funds’ first strategies with a local investment target',at:4,c:'var(--ink)',l:'days'},
@@ -92,9 +107,9 @@ const map=$('map'),svg=$('land'),STAGE={near:'Near-term scheme, planning in 12 m
 const VIEWS={gb:[[-6.1,56.35],[1.9,50.1]],nw:[[-3.2,53.93],[-1.62,53.33]]};
 const box=v=>{const [a,b]=VIEWS[v].map(p=>proj(...p)),w=map.clientWidth,h=map.clientHeight,s=Math.max((b[0]-a[0])/w,(b[1]-a[1])/h);
   return[(a[0]+b[0])/2-s*w/2,(a[1]+b[1])/2-s*h/2,s*w,s*h]};
+const short=n=>n.replace(/, (Manchester|Wigan|Rochdale|Stockton on Tees|South Yorkshire|Southampton|Liverpool|Glasgow)$/,'').replace('Together Housing, ','');
 const pins=PLACES.map((p,i)=>{const el=document.createElement('button');el.className=`pin ${p[1]} ${p[4]}`;el.dataset.i=i;
-  const label=p[0].replace(/, (Manchester|Wigan|Rochdale|Stockton on Tees|South Yorkshire|Southampton|Liverpool|Glasgow)$/,'').replace('Together Housing, ','');
-  el.innerHTML='<span></span>';el.firstChild.textContent=label;el.setAttribute('aria-label',p[0]);map.append(el);return el});
+  el.innerHTML='<span></span>';el.firstChild.textContent=short(p[0]);el.setAttribute('aria-label',p[0]);map.append(el);return el});
 let view='gb',vb,raf,filter='',hot=-1,pinned=-1;
 const place=()=>{svg.setAttribute('viewBox',vb.join(' '));const k=map.clientWidth/vb[2];
   PLACES.forEach((p,i)=>{const [x,y]=proj(p[2],p[3]),X=(x-vb[0])*k,Y=(y-vb[1])*k;pins[i].style.transform=`translate(${X}px,${Y}px)`;
@@ -148,11 +163,65 @@ function letter(){
     (picks.size?`Candidate schemes to discuss:\n${li(picks)}\n\n`:`We would like to agree candidate schemes at the meeting.\n\n`)+`Kind regards,`;
   $('letter').textContent=t;$('mail').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Joint screening meeting')}&body=${encodeURIComponent(t.replace(/\n/g,'\r\n'))}`;
   try{localStorage.setItem('pcg-choices',JSON.stringify({s:[...picks],w:[...ways]}))}catch{}
+  keepTrip();
 }
 $('copy').addEventListener('click',async()=>{const s=$('said');try{await navigator.clipboard.writeText($('letter').textContent);s.textContent='Copied. Paste it into an email to '+EMAIL+'.'}
   catch{const r=document.createRange();r.selectNodeContents($('letter'));const q=getSelection();q.removeAllRanges();q.addRange(r);s.textContent='The text is selected. Press Ctrl+C or Cmd+C to copy it.'}});
 
-mapSize.observe(map);paint();letter(); /* the observer draws the map as soon as it has a size */
+/* ---------- The journey ---------- */
+const tmap=$('tripmap'),tland=$('tripland'),stopsBox=$('stops'),idx=n=>PLACES.findIndex(p=>p[0]===n);
+const img=f=>f==='site'?'assets/site.webp':'assets/street.webp';
+stopsBox.innerHTML=STOPS.map((s,i)=>`<article class="stop" data-stop="${i}" id="stop-${s.id}"><div>${s.pic?`<img class="pic" src="${img(s.pic)}" alt="${s.cred}" style="object-position:${s.pic==='site'?'54% 40%':'50% 62%'}"><p class="cred">${s.cred}</p>`:''}<div class="in">
+  <h2 tabindex="-1">${s.title}</h2>${s.does?`<p class="does">${s.does}</p>`:''}${s.fig?`<div class="fig">${s.fig}</div><p>${s.unit}</p>`:''}${s.text?`<p class="t">${s.text}</p>`:''}
+  ${s.logos?`<div class="with">${s.logos.map(l=>{const li=document.querySelector(`#logos [data-l=${l}]`);return`<span style="${li.getAttribute('style')||''}">${li.innerHTML}</span>`}).join('')}</div>`:''}
+  ${s.keep?`<div class="keeps">${s.at.map(n=>`<button data-k="${idx(n)}" aria-pressed="false"><b>${n}</b><small>Planning in ${PLACES[idx(n)][1]==='near'?12:24} months</small><em>Keep</em></button>`).join('')}</div><p class="told" role="status"></p>`:''}
+  ${s.end?'<p class="t" id="endtext"></p><div class="keeps" id="endlist"></div><div class="move"><a class="btn" href="#meeting">Plan your meeting</a><a href="#schemes">See all schemes</a></div><p class="small" style="margin-top:18px">Keeping a place starts a conversation. It does not mean the scheme is available for investment. See the <a href="#notice">important notice</a>.</p>'
+  :`<div class="move"><button class="btn" data-to="${i+1}">${i?'Next: '+STOPS[i+1].rail:'Set off'}</button>${i?'':'<a href="#schemes">Skip to all schemes</a>'}</div>`}
+  </div></div></article>`).join('');
+$('rail').innerHTML=STOPS.map((s,i)=>`<li><button data-to="${i}">${s.rail}</button></li>`).join('');
+const tpins=PLACES.map((p,i)=>{const el=document.createElement('button');el.className=`pin ${p[1]} ${p[4]}`;el.dataset.k=i;el.innerHTML='<span></span>';el.firstChild.textContent=short(p[0]);el.setAttribute('aria-label',p[0]);el.tabIndex=-1;tmap.append(el);return el});
+const mid=s=>{const q=s.at.map(n=>proj(PLACES[idx(n)][2],PLACES[idx(n)][3]));return[q.reduce((a,p)=>a+p[0],0)/q.length,q.reduce((a,p)=>a+p[1],0)/q.length]};
+const way=STOPS.filter(s=>s.at.length).map(mid);
+$('legs').innerHTML=way.slice(1).map((b,i)=>{const a=way[i],dx=b[0]-a[0],dy=b[1]-a[1];return`<path pathLength="1" d="M${a}Q${(a[0]+b[0])/2+dy*.22} ${(a[1]+b[1])/2-dx*.22} ${b}"/>`}).join('');
+const legs=all('#legs path'),stopEls=all('.stop',stopsBox),railBtns=all('#rail button');
+let tv,traf,now=-1;
+const setTrip=v=>{tv=v;tland.setAttribute('viewBox',v.join(' '));const k=v[2]/tmap.clientWidth;legs.forEach(l=>l.setAttribute('stroke-width',2.5*k));
+  tpins.forEach((el,i)=>{const [x,y]=proj(PLACES[i][2],PLACES[i][3]),X=(x-v[0])/k,Y=(y-v[1])/k;el.style.transform=`translate(${X}px,${Y}px)`;el.style.visibility=X<-20||Y<-20||X>tmap.clientWidth+20||Y>tmap.clientHeight+20?'hidden':'visible'})};
+/* the part of the screen that the cards leave free */
+const free=()=>innerWidth>1080?[.49,.74,.16,.84]:[.2,.74,.09,.40];
+const aim=i=>{const s=STOPS[i],w=tmap.clientWidth,h=tmap.clientHeight,[l,r,t,b]=free();
+  let names=s.at;if(s.end)names=[...picks];
+  const pts=(names.length?names:['Cowlairs, Glasgow','Thornhill, Southampton','Swansea','Milton Keynes']).map(n=>proj(PLACES[idx(n)][2],PLACES[idx(n)][3])),xs=pt=>pt.map(p=>p[0]),ys=pt=>pt.map(p=>p[1]);
+  const x0=Math.min(...xs(pts)),x1=Math.max(...xs(pts)),y0=Math.min(...ys(pts)),y1=Math.max(...ys(pts)),k=Math.max((x1-x0)/(w*(r-l)),(y1-y0)/(h*(b-t)),(s.keep?60:200)/(w*(r-l)));
+  return[(x0+x1)/2-k*w*(l+r)/2,(y0+y1)/2-k*h*(t+b)/2,k*w,k*h]};
+const travel=to=>{cancelAnimationFrame(traf);if(!tv||calm){setTrip(to);return}
+  const a=tv,c=v=>[v[0]+v[2]/2,v[1]+v[3]/2],A=c(a),B=c(to),far=Math.hypot(A[0]-B[0],A[1]-B[1]),lift=Math.min(.9,far/Math.max(a[2],to[2])*.8),r=a[3]/a[2],t0=performance.now();
+  traf=requestAnimationFrame(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1300)),e=k<.5?4*k**3:1-(2-2*k)**3/2,w=a[2]*(to[2]/a[2])**e*(1+lift*Math.sin(Math.PI*e)),h=w*r;
+    setTrip([A[0]+(B[0]-A[0])*e-w/2,A[1]+(B[1]-A[1])*e-h/2,w,h]);if(k<1)traf=requestAnimationFrame(f);else setTrip(to)})};
+const arrive=i=>{if(i===now)return;now=i;const s=STOPS[i],n=s.end?[...picks]:s.at;tpins.forEach((el,j)=>el.classList.toggle('on',n.includes(PLACES[j][0])));
+  legs.forEach((l,j)=>l.classList.toggle('done',j<i-1));railBtns.forEach((b,j)=>{b.classList.toggle('did',j<i);if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  if(tmap.clientWidth)travel(aim(i))};
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)arrive(+e.target.dataset.stop)}),{rootMargin:innerWidth>1080?'-50% 0px -50% 0px':'-78% 0px -22% 0px'});
+const goTo=i=>{const el=stopEls[i],card=el.firstElementChild,r=card.getBoundingClientRect(),h=innerHeight-68;
+  const top=innerWidth>1080?r.top-68-Math.max(16,(h-r.height)/2):r.top-68-Math.max(h*.42,h-r.height-20);
+  scrollBy({top,behavior:calm?'auto':'smooth'});card.querySelector('h2').focus({preventScroll:true})};
+function keepTrip(){
+  all('[data-k]',$('journey')).forEach(b=>{const p=PLACES[b.dataset.k];if(p[1]==='track')return;const on=picks.has(p[0]);b.setAttribute('aria-pressed',on);const t=b.querySelector('em');if(t)t.textContent=on?'Kept':'Keep'});
+  const list=$('endlist'),names=[...picks];$('endtext').textContent=names.length?'These are the places you kept. We will take you through each one in a joint screening meeting.':'You have not kept a place yet. Go back to a region you liked, or talk through all 18 with David Smith-Milne.';
+  list.hidden=!names.length;const open=list.contains(document.activeElement);
+  list.innerHTML=names.map(n=>`<button data-k="${idx(n)}" aria-pressed="true"><b>${n}</b><small>Planning in ${PLACES[idx(n)][1]==='near'?12:24} months</small><em>Remove</em></button>`).join('');
+  if(open)$('stop-destination').querySelector('h2').focus({preventScroll:true});
+  if(now===STOPS.length-1){now=-1;arrive(STOPS.length-1)}}
+$('journey').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.to!=null){goTo(+b.dataset.to);return}
+  if(b.dataset.k==null)return;const i=+b.dataset.k,n=PLACES[i][0];if(PLACES[i][1]==='track')return;const say=(b.closest('.stop')||stopEls[Math.max(0,now)]).querySelector('.told');
+  if(!picks.has(n)&&picks.size>2){if(say)say.textContent='You have kept three places. Let one go to keep this one.';return}
+  toggle(i);if(say)say.textContent=picks.size?`${picks.size} of 3 places kept.`:''});
+const glow=k=>all('[data-k]',$('journey')).forEach(b=>b.classList.toggle('hot',b.dataset.k===k));
+for(const ev of ['mouseover','focusin'])$('journey').addEventListener(ev,e=>{const b=e.target.closest('[data-k]');glow(b?b.dataset.k:null)});
+$('journey').addEventListener('mouseleave',()=>glow(null));
+const tripSize=new ResizeObserver(()=>{if(!tmap.clientWidth)return;cancelAnimationFrame(traf);setTrip(aim(Math.max(0,now)))});
+
+mapSize.observe(map);paint();letter();tripSize.observe(tmap);stopEls.forEach(s=>seen.observe(s)); /* the observer draws the map as soon as it has a size */
 
 /* ---------- Current section in the menu ---------- */
 const links=all('nav li a'),spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});

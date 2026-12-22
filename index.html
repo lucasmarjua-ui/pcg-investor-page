@@ -18,6 +18,7 @@
 <nav aria-label="Main">
   <a href="#top"><img src="assets/logo.png" alt="Place Capital Group" width="320" height="252"></a>
   <ul>
+    <li><a href="#journey">Journey</a></li>
     <li><a href="#about">What we do</a></li>
     <li><a href="#pipeline">Pipeline</a></li>
     <li><a href="#why-now">Why now</a></li>
@@ -33,6 +34,7 @@
   <div class="say">
     <h1>Investing in Britain’s places</h1>
     <p class="lead">An introduction for institutional investors</p>
+    <p class="go"><a class="btn" href="#journey">Start the journey</a><a href="#schemes">See all schemes</a></p>
     <p class="meta">December 2026. Confidential.<br>Subject to the <a href="#notice">important notice</a> at the end of this page.</p>
   </div>
   <figure class="wipe" id="wipe">
@@ -46,6 +48,14 @@
     <input id="wipe-range" type="range" min="0" max="100" value="58" aria-label="Move between the building site and the finished street">
   </figure>
 </header>
+
+<section class="trip dark" id="journey" aria-label="A journey through our places">
+  <div class="tripmap" id="tripmap">
+    <svg id="tripland" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#near"/><use href="#uk"/><g id="legs"></g></svg>
+    <ol class="rail" id="rail"></ol>
+  </div>
+  <div class="stops" id="stops"></div>
+</section>
 
 <section class="band" id="about">
   <div class="wrap about">
@@ -72,7 +82,7 @@
 <section class="band" id="pipeline" style="background:var(--grey)">
   <div class="wrap">
     <h2>Delivery track record and pipeline</h2>
-    <p class="lead">Each house stands for £10m of gross development cost. Point at a house, or choose a stage, to see what is in it.</p>
+    <p class="lead">Each house stands for £10m of gross development cost. Point at a house, or choose a stage, to see what is in it. These totals cover all the schemes in a stage together. They are not the size of one investment.</p>
     <div class="pipe">
       <div>
         <div class="read" aria-live="polite"><div class="fig" id="r-v">£1.72bn</div><b id="r-n">Total pipeline, 6,312 homes</b><p id="r-d">Identified and led by eight near-term schemes.</p></div>

@@ -18,15 +18,14 @@
 <nav aria-label="Main">
   <a href="#top"><img src="assets/logo.png" alt="Place Capital Group" width="320" height="252"></a>
   <ul>
-    <li><a href="#journey">Journey</a></li>
+    <li><a href="#map">Our places</a></li>
     <li><a href="#about">What we do</a></li>
     <li><a href="#pipeline">Pipeline</a></li>
     <li><a href="#why-now">Why now</a></li>
-    <li><a href="#schemes">Schemes</a></li>
     <li><a href="#team">Team</a></li>
     <li><a href="#invest">Ways to invest</a></li>
   </ul>
-  <a class="btn" href="#meeting">Plan a meeting<span id="count"></span></a>
+  <a class="btn" href="#meeting">Plan a meeting</a>
 </nav>
 
 <main id="top">
@@ -34,7 +33,7 @@
   <div class="say">
     <h1>Investing in Britain’s places</h1>
     <p class="lead">An introduction for institutional investors</p>
-    <p class="go"><a class="btn" href="#journey">Start the journey</a><a href="#schemes">See all schemes</a></p>
+    <p class="go"><a class="btn" href="#map" id="start">Take the tour</a></p>
     <p class="meta">December 2026. Confidential.<br>Subject to the <a href="#notice">important notice</a> at the end of this page.</p>
   </div>
   <figure class="wipe" id="wipe">
@@ -49,12 +48,16 @@
   </figure>
 </header>
 
-<section class="trip dark" id="journey" aria-label="A journey through our places">
-  <div class="tripmap" id="tripmap">
-    <svg id="tripland" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#near"/><use href="#uk"/><g id="legs"></g></svg>
-    <ol class="rail" id="rail"></ol>
+<section class="world dark" id="map" aria-label="Our places on the map">
+  <div class="stage" id="stage">
+    <div class="field" id="field">
+      <svg id="land" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="near" fill="#2f2f2f"/><path id="uk" fill="#565656" stroke="#8a8a8a" vector-effect="non-scaling-stroke"/></svg>
+      <div class="zoom"><button id="z-in" aria-label="Zoom in"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="3"/></svg></button><button id="z-out" aria-label="Zoom out"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16" stroke="currentColor" stroke-width="3"/></svg></button></div>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Go to"></div>
+    <div class="card" id="card" aria-live="polite"></div>
   </div>
-  <div class="stops" id="stops"></div>
+  <p class="fine">Pin positions are approximate. Inclusion does not mean that a scheme is available for investment; see the <a href="#notice">important notice</a>.</p>
 </section>
 
 <section class="band" id="about">
@@ -79,17 +82,16 @@
 </ol>
 <div class="result"><p>The result is new housing, renewed neighbourhoods and long-term value for communities, public sector partners and investors.</p></div>
 
-<section class="band" id="pipeline" style="background:var(--grey)">
+<section class="band dark dusk" id="pipeline">
   <div class="wrap">
-    <h2>Delivery track record and pipeline</h2>
-    <p class="lead">Each house stands for £10m of gross development cost. Point at a house, or choose a stage, to see what is in it. These totals cover all the schemes in a stage together. They are not the size of one investment.</p>
+    <h2>A street of homes to come</h2>
+    <p class="lead">Sweep over the street to turn the lights on. Each house stands for £10m of gross development cost, across all our schemes together. It is not the size of one investment.</p>
     <div class="pipe">
       <div>
-        <div class="read" aria-live="polite"><div class="fig" id="r-v">£1.72bn</div><b id="r-n">Total pipeline, 6,312 homes</b><p id="r-d">Identified and led by eight near-term schemes.</p></div>
+        <div class="read" aria-live="polite"><div class="fig" id="r-v">6,312</div><b id="r-n">homes in the pipeline</b><p id="r-d">£1.72bn of gross development cost, led by eight near-term schemes.</p></div>
         <div class="tiers" id="tiers"></div>
       </div>
       <div class="chart" id="chart">
-        <p class="sub top">Pipeline, £1.72bn</p>
         <div class="street" id="street"></div>
         <p class="sub">Track record, £137m</p>
         <div class="done" id="done"></div>
@@ -119,55 +121,16 @@
         <p class="small">Each dot is about 1,000 households.</p>
       </div>
     </div>
-
     <div class="cal">
-      <h3>The funding dates and the pipeline line up</h3>
-      <p>Move across the calendar to see what is under way in any month.</p>
+      <h3>Slide through the next two years</h3>
+      <div class="now" aria-live="polite"><div class="fig" id="n-m"></div><p id="n-t"></p></div>
       <div class="gantt" id="gantt">
-        <div class="axis" id="axis"></div>
+        <div class="slide"><input id="month" type="range" min="0" max="29" value="0" aria-label="Month"></div>
         <dl style="margin:0" id="rows"></dl>
-        <div class="cross" id="cross"><b></b></div>
       </div>
       <p class="bring">PCG brings the pipeline, the public sector relationships and the team to turn this funding and capital into new homes.</p>
       <p class="small" style="margin-top:20px">Sources: MHCLG (Nov 2026); BCIS (Sept 2026); Plan for Britain (Dec 2026); LGPS (Pooling, Management and Investment of Funds) Regulations 2026. Planning periods are counted from December 2026.</p>
     </div>
-  </div>
-</section>
-
-<section class="band dark" id="schemes">
-  <div class="wrap">
-    <h2>A pipeline ready to move</h2>
-    <p class="lead">£1.72bn of gross development cost and 6,312 homes identified, led by eight near-term schemes. Tick up to three you would like to discuss.</p>
-    <div class="mapgrid">
-      <div>
-        <div class="filters" id="filters" role="group" aria-label="Show on the map">
-          <button data-f="" aria-pressed="true">All</button><button data-f="near" aria-pressed="false">Near-term</button><button data-f="medium" aria-pressed="false">Medium-term</button><button data-f="track" aria-pressed="false">Delivery and partners</button>
-        </div>
-        <div class="lists" id="lists"></div>
-      </div>
-      <div class="stage">
-        <div class="map" id="map">
-          <svg id="land" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="near" fill="#2f2f2f"/><path id="uk" fill="#565656" stroke="#8a8a8a" vector-effect="non-scaling-stroke"/></svg>
-          <button class="lens" id="lens"><span>North West: zoom in</span></button>
-          <div class="zoom" role="group" aria-label="Map area"><button id="z-gb" aria-pressed="true">Britain</button><button id="z-nw" aria-pressed="false">North West</button></div>
-        </div>
-        <div class="info"><p id="info" aria-live="polite"></p><button class="btn" id="add" hidden></button></div>
-        <p class="small" style="margin-top:12px">Pin positions are approximate. Inclusion does not mean that a scheme is available for investment; see the <a href="#notice">important notice</a>.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="deliver" id="delivery">
-  <img src="assets/dumper.webp" alt="A site worker driving a dumper past newly built brick homes" loading="lazy">
-  <span class="shot">Housing construction in progress</span>
-  <div class="panel">
-    <h2>Example of delivery: Together Housing</h2>
-    <div class="duo">
-      <div><div class="fig">349</div>Affordable homes</div>
-      <div><div class="fig">£82m+</div>Approved budgets</div>
-    </div>
-    <p>Sole development partner across three estates in Blackburn and Calderdale, including resident decant, multi-site planning and grant-supported viability. Completion due October 2027.</p>
   </div>
 </section>
 
@@ -209,19 +172,28 @@
 <section class="band invest" id="invest">
   <div class="wrap">
     <h2>Working together</h2>
-    <p class="lead">Ways to invest, shaped around each pool’s objectives. Choose the ones that fit yours.</p>
-    <div class="ways" id="ways"></div>
-    <div class="meet dark" id="meeting">
-      <div>
-        <h3>Next step: a joint screening meeting</h3>
-        <p style="margin-top:16px">To agree a first regional mandate and two or three candidate schemes.</p>
-        <p class="who"><b>David Smith-Milne</b>Founder &amp; CEO<br><a href="mailto:david.smith-milne@placecapitalgroup.co.uk">david.smith-milne@placecapitalgroup.co.uk</a><br><a href="https://placecapitalgroup.co.uk">placecapitalgroup.co.uk</a></p>
-      </div>
-      <div class="note">
-        <pre id="letter"></pre>
-        <div class="acts"><a class="btn" id="mail" href="mailto:david.smith-milne@placecapitalgroup.co.uk">Open as an email</a><button class="btn ghost" id="copy">Copy text</button></div>
-        <p class="small" id="said" role="status">Your choices on this page fill in the message. Nothing is sent until you send it.</p>
-      </div>
+    <p class="lead">Ways to invest, shaped around each pool’s objectives.</p>
+    <div class="ways" id="ways">
+      <article class="way"><div class="art"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class=""><path d="M18 170V92l38-32 38 32v78z" fill="#ff4b00"/><path class="a-win d0" d="M32 104h16v16h-16zM64 104h16v16h-16zM64 136h16v34h-16zM32 136h16v16h-16z"/></g><g class=""><path d="M100 170V92l38-32 38 32v78z" fill="#ff4b00"/><path class="a-win d1" d="M114 104h16v16h-16zM146 104h16v16h-16zM146 136h16v34h-16zM114 136h16v16h-16z"/></g><g class=""><path d="M182 170V92l38-32 38 32v78z" fill="#ff4b00"/><path class="a-win d2" d="M196 104h16v16h-16zM228 104h16v16h-16zM228 136h16v34h-16zM196 136h16v16h-16z"/></g><g class=""><path d="M264 170V92l38-32 38 32v78z" fill="#ff4b00"/><path class="a-win d3" d="M278 104h16v16h-16zM310 104h16v16h-16zM310 136h16v34h-16zM278 136h16v16h-16z"/></g></svg></div><div class="in"><h3>Residential income</h3><p>Forward fund or buy consented rental homes, held through stabilisation.</p><a href="#meeting" data-topic="Residential income">Talk about this</a></div></article>
+      <article class="way"><div class="art"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="a-l"><path d="M180 170H92V86l88-66z" fill="#ff4b00"/><path class="a-win" d="M116 100h26v26h-26zM116 140h26v30h-26z"/></g><g class="a-r"><path d="M180 170h88V86L180 20z" fill="#ff9a70"/><path class="a-win d1" d="M218 100h26v26h-26zM218 140h26v18h-26z"/></g></svg></div><div class="in"><h3>Development joint venture</h3><p>Equity alongside PCG and a landowner or developer partner, scheme by scheme or as a programme.</p><a href="#meeting" data-topic="Development joint venture">Talk about this</a></div></article>
+      <article class="way"><div class="art"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="a-up d0"><g class=""><path d="M36 170V92l38-32 38 32v78z" fill="#ff4b00"/><path class="a-win" d="M50 104h16v16h-16zM82 104h16v16h-16zM82 136h16v34h-16zM50 136h16v16h-16z"/></g><text class="a-tx" x="74" y="194" text-anchor="middle">Rental</text></g><g class="a-up d1"><g class=""><path d="M142 170V92l38-32 38 32v78z" fill="#ff9a70"/><path class="a-win" d="M156 104h16v16h-16zM188 104h16v16h-16zM188 136h16v34h-16zM156 136h16v16h-16z"/></g><text class="a-tx" x="180" y="194" text-anchor="middle">Affordable</text></g><g class="a-up d2"><g class=""><path d="M248 170V92l38-32 38 32v78z" fill="#ffc3a9"/><path class="a-win" d="M262 104h16v16h-16zM294 104h16v16h-16zM294 136h16v34h-16zM262 136h16v16h-16z"/></g><text class="a-tx" x="286" y="194" text-anchor="middle">Sale</text></g></svg></div><div class="in"><h3>Mixed-tenure regeneration</h3><p>Staged joint venture or project investment across rental, affordable and sale homes.</p><a href="#meeting" data-topic="Mixed-tenure regeneration">Talk about this</a></div></article>
+      <article class="way"><div class="art"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path class="a-plan" d="M104 172V88l76-60 76 60v84z"/><g class="a-home"><path d="M104 172V88l76-60 76 60v84z" fill="#ff4b00"/><path class="a-win" d="M130 104h30v26h-30zM200 104h30v26h-30zM200 142h30v30h-30z"/></g></svg></div><div class="in"><h3>Enabling capital</h3><p>Secured planning or predevelopment finance, where the mandate allows.</p><a href="#meeting" data-topic="Enabling capital">Talk about this</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="meeting" id="meeting">
+  <span class="shot">Housing construction in progress</span>
+  <div class="sheet">
+    <div>
+      <h2>Next step: a joint screening meeting</h2>
+      <p style="margin-top:16px">To agree a first regional mandate and two or three candidate schemes.</p>
+      <p class="who"><b>David Smith-Milne</b>Founder &amp; CEO<br><a href="mailto:david.smith-milne@placecapitalgroup.co.uk">david.smith-milne@placecapitalgroup.co.uk</a><br><a href="https://placecapitalgroup.co.uk">placecapitalgroup.co.uk</a></p>
+    </div>
+    <div>
+      <pre id="letter"></pre>
+      <div class="acts"><a class="btn" id="mail" href="mailto:david.smith-milne@placecapitalgroup.co.uk">Open as an email</a><button class="btn ghost" id="copy">Copy text</button></div>
+      <p class="small" id="said" role="status" style="margin-top:12px">Nothing is sent until you send it.</p>
     </div>
   </div>
 </section>
